@@ -1,0 +1,139 @@
+/* WJP Brand tokens — World Justice Project
+ * Drop this into any web/HTML/React prototype and reference the variables
+ * instead of hard-coding hex values. Source: WJP Data Vis Guidelines (2023).
+ *
+ * Also load Inter Tight (Google Fonts) in your <head>:
+ * <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+ */
+
+:root {
+  /* --- Brand & neutrals --- */
+  --wjp-purple: #400099;   /* logo + corporate/UI chrome */
+  --wjp-indigo: #181878;   /* primary INSIDE data viz */
+  --wjp-navy: #13216e;     /* dense report body text */
+  --wjp-navy-fill: #2e2e8f;/* solid chart fills */
+  --wjp-ink: #222221;      /* default body text */
+  --wjp-muted: #666666;    /* captions, axes, notes, sources */
+  --wjp-black: #000000;    /* large social headlines only */
+  --wjp-white: #ffffff;
+  --wjp-bg: #ffffff;       /* default canvas */
+  --wjp-bg-panel: #ededf0; /* quiet panel behind charts */
+
+  /* --- Categorical (use in this fixed order) --- */
+  --wjp-cat-1: #181878;
+  --wjp-cat-2: #BF02AF;
+  --wjp-cat-3: #3366FF;
+  --wjp-cat-4: #FF4D6A;
+  --wjp-cat-5: #9C89ED;
+  --wjp-cat-6: #226640;
+  --wjp-cat-7: #FFB52B;
+  --wjp-cat-8: #00A8A5;
+
+  /* convenience aliases */
+  --wjp-magenta: #BF02AF;
+  --wjp-blue: #3366FF;
+  --wjp-red: #FF4D6A;
+  --wjp-violet: #9C89ED;
+  --wjp-green: #226640;
+  --wjp-amber: #FFB52B;
+  --wjp-teal: #00A8A5;
+
+  /* --- Divergent: ROLI Percentage Changes (improving -> declining) --- */
+  --wjp-div-1: #181878;
+  --wjp-div-2: #7272BC;
+  --wjp-div-3: #CCCCFF;
+  --wjp-div-4: #FEBECC;
+  --wjp-div-5: #EB6975;
+  --wjp-div-6: #C41229;
+
+  /* --- Sequential: improving blue ramp (light -> dark) --- */
+  --wjp-seq-blue-1: #CCCCFF;
+  --wjp-seq-blue-2: #AEAEFF;
+  --wjp-seq-blue-3: #8F8FFF;
+  --wjp-seq-blue-4: #7373E5;
+  --wjp-seq-blue-5: #5E5ECC;
+  --wjp-seq-blue-6: #181878;
+
+  /* --- Sequential: declining red/pink ramp (light -> dark) --- */
+  --wjp-seq-red-1: #F7E7E9;
+  --wjp-seq-red-2: #FBD3DB;
+  --wjp-seq-red-3: #FEBECC;
+  --wjp-seq-red-4: #F493A1;
+  --wjp-seq-red-5: #EB6975;
+  --wjp-seq-red-6: #C41229;
+
+  /* --- Typography --- */
+  --wjp-font: 'Inter Tight', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --wjp-weight-light: 300;
+  --wjp-weight-regular: 400;
+  --wjp-weight-bold: 700;
+
+  --wjp-text-display: clamp(2rem, 4vw, 3.5rem);
+  --wjp-text-h2: 1.5rem;
+  --wjp-text-lede: 1.25rem;
+  --wjp-text-body: 1rem;
+  --wjp-text-caption: 0.8rem;
+  --wjp-text-eyebrow: 0.7rem;
+  --wjp-line-body: 1.6;
+}
+
+/* Optional base styles — apply or adapt as needed */
+body {
+  font-family: var(--wjp-font);
+  color: var(--wjp-ink);
+  background: var(--wjp-bg);
+  line-height: var(--wjp-line-body);
+}
+
+h1, .wjp-display {
+  font-family: var(--wjp-font);
+  font-weight: var(--wjp-weight-bold);
+  color: var(--wjp-indigo);
+  font-size: var(--wjp-text-display);
+  line-height: 1.1;
+}
+
+.wjp-eyebrow {
+  font-weight: var(--wjp-weight-bold);
+  font-size: var(--wjp-text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wjp-muted);
+}
+
+.wjp-caption, figcaption {
+  font-size: var(--wjp-text-caption);
+  color: var(--wjp-muted);
+}
+
+/* Primary action / brand accent (UI chrome).
+ * Note: brand buttons MUST keep white text on the purple/indigo fill for
+ * contrast. If a broader `a{color:...}` or `.nav a{...}` rule exists, it can be
+ * more specific than `.wjp-btn` and override this — scope those rules with
+ * `:not(.wjp-btn)`, or raise this selector's specificity, so the text stays white. */
+a.wjp-btn,
+.wjp-btn {
+  font-family: var(--wjp-font);
+  font-weight: var(--wjp-weight-bold);
+  background: var(--wjp-purple);
+  color: var(--wjp-white);
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  padding: 0.6em 1.2em;
+  cursor: pointer;
+}
+a.wjp-btn:hover,
+.wjp-btn:hover { background: #33007a; }
+
+/* "WJP | DATA" badge for data products */
+.wjp-data-badge {
+  display: inline-block;
+  background: var(--wjp-indigo);
+  color: var(--wjp-white);
+  font-weight: var(--wjp-weight-bold);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  padding: 0.35em 0.7em;
+  border-radius: 3px;
+}

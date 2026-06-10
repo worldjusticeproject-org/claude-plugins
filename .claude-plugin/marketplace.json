@@ -1,0 +1,14 @@
+{
+  "name": "wjp",
+  "owner": {
+    "name": "World Justice Project"
+  },
+  "description": "Internal Claude Code plugins for the World Justice Project — brand, data visualization, and reporting tooling.",
+  "plugins": [
+    {
+      "name": "wjp-design",
+      "source": "./plugins/wjp-design",
+      "description": "World Justice Project design system for Claude Code: brand identity, with room to grow into data-viz, report, slide, and social skills."
+    }
+  ]
+}
